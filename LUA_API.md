@@ -9,6 +9,7 @@ Standard Lua libraries available are:
   - Table
   - String
   - Math
+  - Coroutine
   - bit (LuaJIT)   
   - [jit](https://luajit.org/ext_jit.html) (LuaJIT)
   - [ffi](https://luajit.org/ext_ffi.html) (LuaJIT)

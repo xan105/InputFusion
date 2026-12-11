@@ -42,6 +42,9 @@ namespace {
 
         lua_pushcfunction(L, luaopen_math);
         lua_call(L, 0, 0);
+        
+        lua_pushcfunction(L, luaopen_coroutine);
+        lua_call(L, 0, 0);
 
         //LuaJIT-specific
         lua_pushcfunction(L, luaopen_bit);

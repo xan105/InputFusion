@@ -1,11 +1,13 @@
 About
 =====
 
-This is an attempt at creating an _"open source Steam Input"_. Specifically the Gamepad APIs translating part.
+This is an attempt at creating an _"open source Steam Input"_. Specifically the gamepad APIs translating part.
 
-This project aims to hook and re-implement various gamepad APIs such as XInput over [SDL3](https://www.libsdl.org/).
+This project aims to re-implement Windows gamepad APIs such as XInput on top of [SDL3](https://www.libsdl.org/).
 
 The goal is to allow old and new games to support any gamepad controller supported by SDL3 (over 200+) out of the box with zero configuration.
+
+InputFusion acts as a translation layer and runs entirely in user space without the need for kernel-mode drivers or dedicated bridge hardware.
 
 If you are a game developper and you'd like your game to support a variety of gamepad controllers without rewriting your game, this project might be of interest to you.
 
@@ -13,6 +15,12 @@ If you are a game developper and you'd like your game to support a variety of ga
   <img src="screenshot/debug.png">
   <em>InputFusion running in "Debug mode"</em>
 </p>
+
+Beyond controller compatibility, it also explores ways to bring modern controller features (motion sensors, touchpad, adaptive triggers, etc.) to games that don't support them through a Lua scripting API.
+
+InputFusion is an ongoing work in progress. Feedback, suggestions and contributions are always welcome!
+
+🧐 If you're interested in the story behind this project, I wrote about it [on my blog](https://xan105.com/blog/re-implementing-gamepad-apis-on-top-of-sdl3-akin-to-steam-input).
 
 Gamepad APIs support
 ====================
@@ -157,6 +165,8 @@ Env Var & Config file
 
 InputFusion can be configured to some extend via [SDL Hints](https://wiki.libsdl.org/SDL3/CategoryHints), env. var. flags or a config file.
 
+Wait didn't you say _"zero configuration"_? Yes I did, but that's the goal not the actual state of affairs despite my best efforts.
+
 🧪 Mostly experimental features are behind env. var. flags, for a list of them with their descrption please see [ENV.md](/ENV.md).
 
 For people unfamiliar with environment variables, you can instead use the provided [InputFusion.ini](/InputFusion.ini) config file. Place it next to the DLL. The file is documented using comments.
@@ -166,15 +176,15 @@ NB: Note that Environment variables supercede the config file!
 Lua Scripting
 =============
 
-Very experimental idea, the end goal is to be able to use modern controller features (motion sensors, touchpad, adaptative triggers, ...) in (old) games that don't support them.
+Very experimental idea, the end goal is to be able to use modern controller features (motion sensors, touchpad, adaptative triggers, ...) in games, old or new, that don't support them.
 
 You provide a Lua script with the env. var. `INPUTFUSION_LUA_FILE` or in the config file `[Lua] > file`.
 
-For the moment the API is limited, you can read/write process memory, interact with SDL Gamepad API and emulate Keyboard button press.
+For the moment the API is limited, you can read/write process memory, ~~interact with SDL Gamepad API and emulate Keyboard button press.~~
 
 ℹ️ The Lua API provided to the script is documented in [LUA_API.md](/LUA_API.md).
 
-There are also a few examples in `./example` directory.
+~~There are also a few examples in `./example` directory.~~
 
 Input Re-mapping
 ================

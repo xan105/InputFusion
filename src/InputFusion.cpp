@@ -20,6 +20,7 @@ void InputFusion_SDL_SetHints() {
 
     CSimpleIniW ini;
     ini.SetUnicode();
+    ini.SetQuotes(true);
 
     std::wstring file = util::GetModuleDirectory() + L"InputFusion.ini";
 
@@ -98,6 +99,13 @@ bool InputFusion_SDL_Init() {
         SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "InputFusion is running as WinMM dll");
     #endif
 
+    if (SDL_GetHint(SDL_HINT_GAMECONTROLLERCONFIG) != nullptr) {
+        SDL_LogWarn(SDL_LOG_CATEGORY_INPUT, "Gamepad mapping override hint!");
+    }
+    if (SDL_GetHint(SDL_HINT_GAMECONTROLLERCONFIG_FILE) != nullptr) {
+        SDL_LogWarn(SDL_LOG_CATEGORY_INPUT, "Extra gamecontroller db entries hint!");
+    }
+        
     SDL_SetAppMetadataProperty(SDL_PROP_APP_METADATA_NAME_STRING, VER_PRODUCTNAME_STR);
     SDL_SetAppMetadataProperty(SDL_PROP_APP_METADATA_VERSION_STRING, VER_FILEVERSION_STR);
     SDL_SetAppMetadataProperty(SDL_PROP_APP_METADATA_CREATOR_STRING, VER_COMPANYNAME_STR);
@@ -144,9 +152,12 @@ bool InputFusion_SDL_Init() {
     return true;
 }
 
-void InputFusion_SDL_Quit() {
-    SDL_LogInfo(SDL_LOG_CATEGORY_APPLICATION, "SDL_Quit");
+void InputFusion_SDL_Quit(SDL_IOStream* logFile) {
     SDL_Quit();
+    SDL_LogInfo(SDL_LOG_CATEGORY_APPLICATION, "SDL_Quit");
+    if (logFile) {
+        SDL_CloseIO(logFile);
+    }
     if (InputFusion_SDL_Quit_Wait) {
         SetEvent(InputFusion_SDL_Quit_Wait);
     }
@@ -286,61 +297,13 @@ void InputFusion_SDL_EventLoop() {
     }
 }
 
-void InputFusion_SDL_Logger(void* userdata, int category, SDL_LogPriority priority, const char* message) {
-    const char* reset = "\033[0m";
-    const char* prefix = "[INFO]";
-    const char* prefix_color = "\033[90m";
-    const char* tag = "";
-    const char* tag_color = "\033[0m";
-
-    switch (priority) {
-        case SDL_LOG_PRIORITY_WARN: {
-            prefix = "[WARN]";
-            prefix_color = "\033[33m";
-            break;
-        }
-        case SDL_LOG_PRIORITY_ERROR:
-        case SDL_LOG_PRIORITY_CRITICAL: {
-            prefix = "[ERROR]";
-            prefix_color = "\033[31m";
-            break;
-        }
-        default: {
-            break;
-        }
-    }
-    
-    switch (category) {
-        case SDL_LOG_CATEGORY_APPLICATION: {
-            tag = "<APP>";
-            tag_color = "\033[95m";
-            break;
-        }
-        case SDL_LOG_CATEGORY_INPUT: {
-            tag = "<INPUT>";
-            tag_color = "\033[36m";
-            break;
-        }
-        default: {
-            break;
-        }
-    }
-
-    SDL_IOStream* io = (SDL_IOStream*)userdata;
-    if (io) {
-        SDL_IOprintf(io, "%s %s %s\n", prefix, tag, message);
-        SDL_FlushIO(io);
-    }
-    printf("%s%s %s%s%s %s\n", prefix_color, prefix, tag_color, tag, reset, message);
-}
-
 void InputFusion_SDL_Wait_ready(DWORD timeout) {
     if (!(SDL_WasInit(SDL_INIT_GAMEPAD) & SDL_INIT_GAMEPAD)) {
         if (InputFusion_SDL_Init_Wait) {
             SDL_LogWarn(SDL_LOG_CATEGORY_INPUT, "SDL is not ready! WAITING...");
             WaitForSingleObject(InputFusion_SDL_Init_Wait, timeout);
             SDL_Delay(INPUTFUSION_SDL_EVENT_LOOP_DELAY);
-            SDL_LogWarn(SDL_LOG_CATEGORY_INPUT, "...RESUMING!");
+            SDL_LogWarn(SDL_LOG_CATEGORY_INPUT, "...RESUMING! SDL is now ready.");
         }
     }
 }

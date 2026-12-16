@@ -1,18 +1,26 @@
 About
 =====
 
-This is an attempt at creating an _"open source Steam Input"_. Specifically the Gamepad APIs translating part.
+This is an attempt at creating an _"open source Steam Input"_. Specifically the gamepad APIs translating part.
 
-This project aims to hook and re-implement various gamepad APIs such as XInput over [SDL3](https://www.libsdl.org/).
+This project aims to re-implement Windows gamepad APIs such as XInput on top of [SDL3](https://www.libsdl.org/).
 
 The goal is to allow old and new games to support any gamepad controller supported by SDL3 (over 200+) out of the box with zero configuration.
+
+InputFusion acts as a translation layer and runs entirely in user space without the need for kernel-mode drivers or dedicated bridge hardware.
 
 If you are a game developper and you'd like your game to support a variety of gamepad controllers without rewriting your game, this project might be of interest to you.
 
 <p align="center">
-  <img src="https://github.com/xan105/InputFusion/raw/main/screenshot/debug.png">
-  <em>XInput API calls ("Debug mode")</em>
+  <img src="screenshot/debug.png">
+  <em>InputFusion running in "Debug mode"</em>
 </p>
+
+Beyond controller compatibility, it also explores ways to bring modern controller features (motion sensors, touchpad, adaptive triggers, etc.) to games that don't support them through a Lua scripting API.
+
+InputFusion is an ongoing work in progress. Feedback, suggestions and contributions are always welcome!
+
+🧐 If you're interested in the story behind this project, I wrote about it [on my blog](https://xan105.com/blog/re-implementing-gamepad-apis-on-top-of-sdl3-akin-to-steam-input).
 
 Gamepad APIs support
 ====================
@@ -34,8 +42,8 @@ Gamepad APIs support
   Not sure yet how best to handle this. Meanwhile when using a Steam Emulator that translates Steam Input to XInput you can leverage InputFusion to then translate XInput to SDL.
   
   <p align="center">
-  <img src="https://github.com/xan105/InputFusion/raw/main/screenshot/SteamInput_to_XInput.png">
-  <em>Steam Input -> XInput -> SDL ("Debug mode")</em>
+  <img src="screenshot/SteamInput_to_XInput.png">
+  <em>Steam Input -> XInput -> SDL</em>
   </p>
   
 </details>
@@ -84,10 +92,11 @@ _NB: If necessary, you can opt-in to also hook/detour API calls to force the gam
 
 > [!IMPORTANT]
 > Before executing and injecting into your target process, you must specify which API you intend to hook/detour.
-> This is achieved by setting the corresponding environment variable for the desired API.
+> This is achieved by setting for the desired API the corresponding environment variable or option in the config file.
+> If you do not then the process will only initialize SDL without performing any meaningful actions.
 >
-> If you do not configure the environment variable before injection, the process will only initialize SDL without performing any meaningful actions.
-> For details please refer to the `Env Var` section below.
+> For more details please refer to the `Env Var & Config file` section below.
+> E.g. for XInput you should set `GAMEPAD_API_XINPUT=HOOK` or in the config file `[API] > XINPUT=true`
 
 You need a DLL injector to inject `InputFusion` into the target process.
 
@@ -154,78 +163,28 @@ Alternatively, here are some of my own:
 Env Var & Config file
 =====================
 
-🧪 Mostly experimental features are behind env. var. flags.
+InputFusion can be configured to some extend via [SDL Hints](https://wiki.libsdl.org/SDL3/CategoryHints), env. var. flags or a config file.
 
-For people unfamiliar with environment variables, you can instead use the provided `InputFusion.ini` config file. Place it next to the DLL.
+Wait didn't you say _"zero configuration"_? Yes I did, but that's the goal not the actual state of affairs despite my best efforts.
 
-Note that Environment variables supercede the config file!
+🧪 Mostly experimental features are behind env. var. flags, for a list of them with their descrption please see [ENV.md](/ENV.md).
 
-#### `GAMEPAD_LED=BATTERYLVL`
+For people unfamiliar with environment variables, you can instead use the provided [InputFusion.ini](/InputFusion.ini) config file. Place it next to the DLL. The file is documented using comments.
 
-**BATTERYLVL**
+NB: Note that Environment variables supercede the config file!
 
-When enabled the LED light of the controller is used to show the battery level of the controller:
+Lua Scripting
+=============
 
-  - 100% / Green
-  - 75% / Yellow
-  - 50% / Orange
-  - 25% / Red
-  
-Currently only available for PS4/PS5 controller in wireless.
+Very experimental idea, the end goal is to be able to use modern controller features (motion sensors, touchpad, adaptative triggers, ...) in games, old or new, that don't support them.
 
-#### `GAMEPAD_RUMBLE=NONE`
+You provide a Lua script with the env. var. `INPUTFUSION_LUA_FILE` or in the config file `[Lua] > file`.
 
-Disable motor vibration. This includes _"Impulse Triggers"_ on newer Xbox controllers.
+For the moment the API is limited, you can read/write process memory, ~~interact with SDL Gamepad API and emulate Keyboard button press.~~
 
-#### `GAMEPAD_API_GAMEINPUT=HOOK`
+ℹ️ The Lua API provided to the script is documented in [LUA_API.md](/LUA_API.md).
 
-Enable GameInput functions hooking / detouring.<br />
-This forces the use of the GameInput functions from the DLL when calling GameInput functions.
-
-⚠️ This will also disable GameInput usage within SDL to prevent conflict due to API hooking (SDL_HINT_JOYSTICK_GAMEINPUT=0).
-
-#### `GAMEPAD_API_XINPUT=HOOK`
-
-Enable XInput functions hooking / detouring.<br />
-This forces the use of the XInput functions from the DLL when calling XInput functions.
-
-⚠️ This will also disable XInput usage within SDL to prevent conflict due to API hooking (SDL_HINT_XINPUT_ENABLED=0).
-
-#### `GAMEPAD_API_XINPUT_DEVICE_CONNECTED=ALWAYS`
-
-All XInput slots will report as connected, returning dummy data when necessary.  
-This helps with games that do not properly handle gamepad disconnection (hot reload), as they may not retry after receiving **ERROR_DEVICE_NOT_CONNECTED**.
-
-#### `GAMEPAD_API_XINPUT_VID_PID=DEVICE`
-
-When enabled `XInputGetCapabilitiesEx()` returns the real VID/PID (Vendor ID / Product ID) of the device, as reported by SDL or fallbacks to a Xbox 360 controller when they aren't available.
-
-By default InputFusion returns the VID/PID of a Xbox 360 controller.
-
-#### `GAMEPAD_API_DINPUT8=HOOK`
-
-Enable DInput8 functions hooking / detouring.
-This forces the use of the DInput8 functions from the DLL when calling DInput8 functions.
-
-⚠️ This will also disable DirectInput usage within SDL to prevent conflict due to API hooking (SDL_HINT_JOYSTICK_DIRECTINPUT=0).
-
-#### `GAMEPAD_API_DINPUT8_NODEVICES=ENABLE`
-
-Do not return any devices when enumerating devices with DInput8.
-
-#### `GAMEPAD_API_DINPUT=HOOK`
-
-Enable DInput 1-7 functions hooking / detouring.
-This forces the use of the DInput functions from the DLL when calling DInput functions.
-
-#### `GAMEPAD_API_WINMM=HOOK`
-
-Enable WinMM functions hooking / detouring.
-This forces the use of the WinMM functions from the DLL when calling WinMM Joystick related functions.
-
-#### `GAMEPAD_API_WINMM_LAYOUT=XBOX`
-
-Use the modern Xbox controller layout with WinMM. Useful for modern games that decided to use a legacy API for a Xbox controller such as [Deadly Premonition](https://store.steampowered.com/app/247660/Deadly_Premonition_The_Directors_Cut/).
+~~There are also a few examples in `./example` directory.~~
 
 Input Re-mapping
 ================

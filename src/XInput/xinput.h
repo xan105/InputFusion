@@ -47,6 +47,8 @@ found in the LICENSE file in the root directory of this source tree.
 #define XINPUT_GAMEPAD_Y                    0x8000
 #define XINPUT_GAMEPAD_GUIDE                0x0400
 
+#define XINPUT_GAMEPAD_EXTRAS_SHARE         0x000000001
+
 #define XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE  7849
 #define XINPUT_GAMEPAD_RIGHT_THUMB_DEADZONE 8689
 #define XINPUT_GAMEPAD_TRIGGER_THRESHOLD    30
@@ -193,6 +195,18 @@ typedef struct _XINPUT_BASE_BUS_INFORMATION
     BYTE    Field_F; //unknown
 } XINPUT_BASE_BUS_INFORMATION, *PXINPUT_BASE_BUS_INFORMATION;
 
+typedef struct _XINPUT_SYSTEM_BUTTONS
+{
+    DWORD StandardSystemButtons;  // XINPUT_GAMEPAD_GUIDE
+    DWORD ExtraSystemButtons;     // XINPUT_GAMEPAD_EXTRAS_SHARE
+    DWORD MoreSystemButtons1;     //unknown
+    DWORD MoreSystemButtons2;     //unknown
+    DWORD MoreSystemButtons3;     //unknown
+    DWORD MoreSystemButtons4;     //unknown
+    DWORD MoreSystemButtons5;     //unknown
+    DWORD MoreSystemButtons6;     //unknown
+} XINPUT_SYSTEM_BUTTONS, *PXINPUT_SYSTEM_BUTTONS;
+
 typedef DWORD(WINAPI* XInputGetState_t)(DWORD dwUserIndex, XINPUT_STATE* pState);
 typedef DWORD(WINAPI* XInputSetState_t)(DWORD dwUserIndex, XINPUT_VIBRATION* pVibration);
 typedef DWORD(WINAPI* XInputGetCapabilities_t)(DWORD dwUserIndex, DWORD dwFlags, XINPUT_CAPABILITIES* pCapabilities);
@@ -206,6 +220,7 @@ typedef DWORD(WINAPI* XInputCancelGuideButtonWait_t)(DWORD dwUserIndex);
 typedef DWORD(WINAPI* XInputPowerOffController_t)(DWORD dwUserIndex);
 typedef DWORD(WINAPI* XInputGetBaseBusInformation_t)(DWORD dwUserIndex, XINPUT_BASE_BUS_INFORMATION* pInfo);
 typedef DWORD(WINAPI* XInputGetCapabilitiesEx_t)(DWORD a1, DWORD dwUserIndex, DWORD dwFlags, XINPUT_CAPABILITIES_EX* pCapabilities);
+typedef DWORD(WINAPI* XInputGetSystemButtons_t)(DWORD dwUserIndex, XINPUT_SYSTEM_BUTTONS* pSystemButtons, PVOID vReserved);
 typedef DWORD(WINAPI* XInputGetDSoundAudioDeviceGuids_t)(DWORD dwUserIndex, GUID* pDSoundRenderGuid, GUID* pDSoundCaptureGuid);
 
 #ifdef XINPUT_EXPORTS
@@ -224,6 +239,7 @@ extern "C" {
     DWORD WINAPI XInputPowerOffController(DWORD dwUserIndex);
     DWORD WINAPI XInputGetBaseBusInformation(DWORD dwUserIndex, XINPUT_BASE_BUS_INFORMATION* pInfo);
     DWORD WINAPI XInputGetCapabilitiesEx(DWORD a1, DWORD dwUserIndex, DWORD dwFlags, XINPUT_CAPABILITIES_EX* pCapabilities);
+    DWORD WINAPI XInputGetSystemButtons(DWORD dwUserIndex, XINPUT_SYSTEM_BUTTONS* pSystemButtons, PVOID vReserved);
     DWORD WINAPI XInputGetDSoundAudioDeviceGuids(DWORD dwUserIndex, GUID* pDSoundRenderGuid, GUID* pDSoundCaptureGuid);
 #ifdef XINPUT_EXPORTS
 }

@@ -358,6 +358,63 @@ extern "C" {
         return ERROR_CALL_NOT_IMPLEMENTED;
     }
     
+    DWORD WINAPI XInputGetSystemButtons(DWORD dwUserIndex, XINPUT_SYSTEM_BUTTONS* pSystemButtons, PVOID vReserved) {
+        SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputGetSystemButtons(%u, %p, _)", dwUserIndex, pSystemButtons);
+
+        if (dwUserIndex >= XUSER_MAX_COUNT || pSystemButtons == nullptr) {
+            SDL_LogError(SDL_LOG_CATEGORY_INPUT, "XInputGetSystemButtons(%u, %p, _) > ERROR_BAD_ARGUMENTS", dwUserIndex, pSystemButtons);
+            return ERROR_BAD_ARGUMENTS;
+        }
+
+        InputFusion_SDL_Wait_ready();
+
+        SDL_Gamepad* gamepad = SDL_GetGamepadFromPlayerIndex(dwUserIndex);
+        if (gamepad == nullptr) {
+            if (Flags().xinput_always_connected) {
+              ZeroMemory(pSystemButtons, sizeof(XINPUT_SYSTEM_BUTTONS));
+              SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputGetSystemButtons(%u, %u, _) > ERROR_SUCCESS (stub)", dwUserIndex, pSystemButtons);
+              return ERROR_SUCCESS;
+            }
+            SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputGetSystemButtons(%u, %p, _) > ERROR_DEVICE_NOT_CONNECTED", dwUserIndex, pSystemButtons);
+            return ERROR_DEVICE_NOT_CONNECTED;
+        }
+
+        SDL_UpdateGamepads();
+
+        ZeroMemory(pSystemButtons, sizeof(XINPUT_SYSTEM_BUTTONS));
+        
+        if (SDL_GetGamepadButton(gamepad, SDL_GAMEPAD_BUTTON_GUIDE))
+        {
+            pSystemButtons->StandardSystemButtons |= XINPUT_GAMEPAD_GUIDE;
+        }
+
+        const SDL_GamepadType type = SDL_GetGamepadType(gamepad);      
+        switch (type)
+        {
+            // Xbox Share / Nintendo Capture
+            case SDL_GAMEPAD_TYPE_XBOXONE: 
+            case SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_PRO:
+            case SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_PAIR: 
+            {
+                if (SDL_GetGamepadButton(gamepad, SDL_GAMEPAD_BUTTON_MISC1)) {
+                    pSystemButtons->ExtraSystemButtons |= XINPUT_GAMEPAD_EXTRAS_SHARE;
+                }
+                break;
+            }
+            // PlayStation Share / Create
+            case SDL_GAMEPAD_TYPE_PS4:
+            case SDL_GAMEPAD_TYPE_PS5: 
+            {
+                if (SDL_GetGamepadButton(gamepad, SDL_GAMEPAD_BUTTON_BACK)) {
+                    pSystemButtons->ExtraSystemButtons |= XINPUT_GAMEPAD_EXTRAS_SHARE;
+                }
+                break;
+            }
+        }
+        
+        return ERROR_SUCCESS;
+    }
+
     // Deprecated
 
     void WINAPI XInputEnable(BOOL enable) {

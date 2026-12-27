@@ -188,6 +188,13 @@ namespace {
             {
                 return false;
             }
+
+            XInputGetSystemButtons_t Win32_XInputGetSystemButtons = (XInputGetSystemButtons_t)GetProcAddress(hMod, MAKEINTRESOURCEA(109));
+            if (Win32_XInputGetSystemButtons != nullptr &&
+                !InputFusion_Detours_Attach(&(PVOID&)Win32_XInputGetSystemButtons, XInputGetSystemButtons))
+            {
+                return false;
+            }
         }
 
         return true;

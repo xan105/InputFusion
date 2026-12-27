@@ -14,3 +14,4 @@ XInputCancelGuideButtonWait     @102 NONAME
 XInputPowerOffController        @103 NONAME
 XInputGetBaseBusInformation     @104 NONAME
 XInputGetCapabilitiesEx         @108 NONAME
+XInputGetSystemButtons          @109 NONAME

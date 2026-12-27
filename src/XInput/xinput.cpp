@@ -132,46 +132,24 @@ extern "C" {
             return ERROR_BAD_ARGUMENTS;
         }
 
-        XINPUT_VIBRATION_EX vibrationEx = {};
-        vibrationEx.wLeftMotorSpeed = pVibration->wLeftMotorSpeed;
-        vibrationEx.wRightMotorSpeed = pVibration->wRightMotorSpeed;
-        vibrationEx.wLeftTriggerSpeed = 0;
-        vibrationEx.wRightTriggerSpeed = 0;
-
-        return XInputSetStateEx(dwUserIndex, &vibrationEx);
-    }
-
-    DWORD WINAPI XInputSetStateEx(DWORD dwUserIndex, const XINPUT_VIBRATION_EX* pVibration) {
-        // This function does not exist in XInput, it's an addition from the GDK (XInputOnGameInput)
-        // InputFusion does implement it and exports it along the other _Ex hidden functions
-        // XInputSetStateEx() is placed at ordinal @1000 arbitrarily
-
-        SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputSetStateEx(%u, %p)", dwUserIndex, pVibration);
-
-        if (dwUserIndex >= XUSER_MAX_COUNT || pVibration == nullptr) {
-            SDL_LogError(SDL_LOG_CATEGORY_INPUT, "XInputSetStateEx(%u, %p) > ERROR_BAD_ARGUMENTS", dwUserIndex, pVibration);
-            return ERROR_BAD_ARGUMENTS;
-        }
-
         InputFusion_SDL_Wait_ready();
 
         SDL_Gamepad* gamepad = SDL_GetGamepadFromPlayerIndex(dwUserIndex);
         if (gamepad == nullptr) {
             if (Flags().xinput_always_connected) {
-                SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputSetStateEx(%u, %p) > ERROR_SUCCESS (stub)", dwUserIndex, pVibration);
+                SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputSetState(%u, %p) > ERROR_SUCCESS (stub)", dwUserIndex, pVibration);
                 return ERROR_SUCCESS;
             }
-            SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputSetStateEx(%u, %p) > ERROR_DEVICE_NOT_CONNECTED", dwUserIndex, pVibration);
+            SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputSetState(%u, %p) > ERROR_DEVICE_NOT_CONNECTED", dwUserIndex, pVibration);
             return ERROR_DEVICE_NOT_CONNECTED;
         }
 
         if (!Flags().norumble) {
             SDL_RumbleGamepad(gamepad, pVibration->wLeftMotorSpeed, pVibration->wRightMotorSpeed, 0);
-            SDL_RumbleGamepadTriggers(gamepad, pVibration->wLeftTriggerSpeed, pVibration->wRightTriggerSpeed, 0);
             SDL_UpdateGamepads();
         }
 
-        SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputSetStateEx(%u, %p) > ERROR_SUCCESS", dwUserIndex, pVibration);
+        SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputSetState(%u, %p) > ERROR_SUCCESS", dwUserIndex, pVibration);
         return ERROR_SUCCESS;
     }
 
@@ -379,7 +357,7 @@ extern "C" {
         SDL_LogWarn(SDL_LOG_CATEGORY_INPUT, "XInputGetBaseBusInformation(%u, %p) > ERROR_CALL_NOT_IMPLEMENTED", dwUserIndex, pInfo);
         return ERROR_CALL_NOT_IMPLEMENTED;
     }
-
+    
     // Deprecated
 
     void WINAPI XInputEnable(BOOL enable) {

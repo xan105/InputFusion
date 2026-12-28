@@ -247,9 +247,6 @@
     <ClCompile Include="..\src\Lua\global\console.cpp">
       <Filter>Source Files\Lua\global</Filter>
     </ClCompile>
-    <ClCompile Include="..\src\log.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="..\src\Lua\global\sleep.cpp">
       <Filter>Source Files\Lua\global</Filter>
     </ClCompile>
@@ -264,6 +261,9 @@
     </ClCompile>
     <ClCompile Include="..\src\Lua\module\process.cpp">
       <Filter>Source Files\Lua\module</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\log.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

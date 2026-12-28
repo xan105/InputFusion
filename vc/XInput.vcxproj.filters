@@ -43,6 +43,30 @@
     <Filter Include="Source Files\XInput">
       <UniqueIdentifier>{8591683e-3877-4d84-9c64-60cb5fa13ddf}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source Files\Lua">
+      <UniqueIdentifier>{a46f0ed0-5b70-4863-938d-bc14152d6c48}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Lua\type">
+      <UniqueIdentifier>{2bca22c1-93ae-494d-ac5b-512799ed0b07}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Lua\global">
+      <UniqueIdentifier>{0e721cee-e9c8-4262-b276-b65a86df3421}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Lua\module">
+      <UniqueIdentifier>{82c8fbcf-9d65-4e51-8f4f-552dd89bd830}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Lua">
+      <UniqueIdentifier>{8504d18b-9870-4c8c-87a7-756516efeb5d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Lua\type">
+      <UniqueIdentifier>{8cc60dc8-1561-40b4-9def-b8c8636d9909}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Lua\global">
+      <UniqueIdentifier>{5ca68e1d-feb0-4381-a3f7-6d639bee7a1a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Lua\module">
+      <UniqueIdentifier>{35d94416-41cf-4286-80e6-865ce86118de}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\src\resource.h">
@@ -80,6 +104,33 @@
     </ClInclude>
     <ClInclude Include="..\src\InputFusion.h">
       <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\log.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\Lua\lua.h">
+      <Filter>Header Files\Lua</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\Lua\type\bigint.h">
+      <Filter>Header Files\Lua\type</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\Lua\type\failure.h">
+      <Filter>Header Files\Lua\type</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\Lua\global\array.h">
+      <Filter>Header Files\Lua\global</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\Lua\global\console.h">
+      <Filter>Header Files\Lua\global</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\Lua\global\sleep.h">
+      <Filter>Header Files\Lua\global</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\Lua\module\memory.h">
+      <Filter>Header Files\Lua\module</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\Lua\module\process.h">
+      <Filter>Header Files\Lua\module</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -186,6 +237,33 @@
     </ClCompile>
     <ClCompile Include="..\src\InputFusion.cpp">
       <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\log.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\Lua\lua.cpp">
+      <Filter>Source Files\Lua</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\Lua\type\bigint.cpp">
+      <Filter>Source Files\Lua\type</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\Lua\type\failure.cpp">
+      <Filter>Source Files\Lua\type</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\Lua\global\array.cpp">
+      <Filter>Source Files\Lua\global</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\Lua\global\console.cpp">
+      <Filter>Source Files\Lua\global</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\Lua\global\sleep.cpp">
+      <Filter>Source Files\Lua\global</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\Lua\module\memory.cpp">
+      <Filter>Source Files\Lua\module</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\Lua\module\process.cpp">
+      <Filter>Source Files\Lua\module</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

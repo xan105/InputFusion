@@ -104,7 +104,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NOMINMAX;WIN32;_DEBUG;DINPUT_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>Default</ConformanceMode>
-      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard>stdcpp20</LanguageStandard>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <Link>
@@ -123,7 +123,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NOMINMAX;WIN32;NDEBUG;DINPUT_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>Default</ConformanceMode>
-      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard>stdcpp20</LanguageStandard>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
     </ClCompile>
@@ -143,7 +143,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NOMINMAX;_DEBUG;DINPUT_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>Default</ConformanceMode>
-      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard>stdcpp20</LanguageStandard>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <Link>
@@ -162,7 +162,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NOMINMAX;NDEBUG;DINPUT_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>Default</ConformanceMode>
-      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard>stdcpp20</LanguageStandard>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
     </ClCompile>
@@ -187,6 +187,15 @@
     <ClInclude Include="..\src\flags.h" />
     <ClInclude Include="..\src\GameInput\gameinput.h" />
     <ClInclude Include="..\src\InputFusion.h" />
+    <ClInclude Include="..\src\log.h" />
+    <ClInclude Include="..\src\Lua\global\array.h" />
+    <ClInclude Include="..\src\Lua\global\console.h" />
+    <ClInclude Include="..\src\Lua\global\sleep.h" />
+    <ClInclude Include="..\src\Lua\lua.h" />
+    <ClInclude Include="..\src\Lua\module\memory.h" />
+    <ClInclude Include="..\src\Lua\module\process.h" />
+    <ClInclude Include="..\src\Lua\type\bigint.h" />
+    <ClInclude Include="..\src\Lua\type\failure.h" />
     <ClInclude Include="..\src\resource.h" />
     <ClInclude Include="..\src\util.h" />
     <ClInclude Include="..\src\version.h" />
@@ -224,6 +233,15 @@
     <ClCompile Include="..\src\GameInput\IGameInputForceFeedbackEffect.cpp" />
     <ClCompile Include="..\src\GameInput\IGameInputReading.cpp" />
     <ClCompile Include="..\src\InputFusion.cpp" />
+    <ClCompile Include="..\src\log.cpp" />
+    <ClCompile Include="..\src\Lua\global\array.cpp" />
+    <ClCompile Include="..\src\Lua\global\console.cpp" />
+    <ClCompile Include="..\src\Lua\global\sleep.cpp" />
+    <ClCompile Include="..\src\Lua\lua.cpp" />
+    <ClCompile Include="..\src\Lua\module\memory.cpp" />
+    <ClCompile Include="..\src\Lua\module\process.cpp" />
+    <ClCompile Include="..\src\Lua\type\bigint.cpp" />
+    <ClCompile Include="..\src\Lua\type\failure.cpp" />
     <ClCompile Include="..\src\util.cpp" />
     <ClCompile Include="..\src\WinMM\winmm.cpp" />
     <ClCompile Include="..\src\XInput\xinput.cpp" />

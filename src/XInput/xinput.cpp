@@ -82,10 +82,9 @@ extern "C" {
             return ERROR_DEVICE_NOT_CONNECTED;
         }
 
+        SDL_UpdateGamepads();
         ZeroMemory(pState, sizeof(XINPUT_STATE));
         pState->dwPacketNumber = ++dwPacketNumber[dwUserIndex];
-
-        SDL_UpdateGamepads();
 
         for (const auto& [sdl_button, button] : BUTTONS) {
             if (SDL_GetGamepadButton(gamepad, sdl_button)) {
@@ -199,8 +198,8 @@ extern "C" {
             return ERROR_DEVICE_NOT_CONNECTED;
         }
 
-        ZeroMemory(pCapabilities, sizeof(XINPUT_CAPABILITIES_EX));
         SDL_UpdateGamepads();
+        ZeroMemory(pCapabilities, sizeof(XINPUT_CAPABILITIES_EX));
 
         if (Flags().xinput_realID) {
             pCapabilities->VendorId = SDL_GetGamepadVendor(gamepad);
@@ -289,7 +288,6 @@ extern "C" {
         }
 
         SDL_UpdateGamepads();
-
         ZeroMemory(pBatteryInformation, sizeof(XINPUT_BATTERY_INFORMATION));
         pBatteryInformation->BatteryType = BATTERY_TYPE_UNKNOWN;
 
@@ -334,27 +332,72 @@ extern "C" {
     }
 
     DWORD WINAPI XInputGetKeystroke(DWORD dwUserIndex, DWORD dwReserved, PXINPUT_KEYSTROKE pKeystroke) {
-        SDL_LogWarn(SDL_LOG_CATEGORY_INPUT, "XInputGetKeystroke(%u, %u, %p) > ERROR_CALL_NOT_IMPLEMENTED", dwUserIndex, dwReserved, pKeystroke);
-        return ERROR_CALL_NOT_IMPLEMENTED;
+        SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputGetKeystroke(%u, %u, %p)", dwUserIndex, dwReserved, pKeystroke);
+
+        if ((dwUserIndex >= XUSER_MAX_COUNT && dwUserIndex != XUSER_INDEX_ANY) || pKeystroke == nullptr) {
+            SDL_LogError(SDL_LOG_CATEGORY_INPUT, "XInputGetKeystroke(%u, %u, %p) > ERROR_BAD_ARGUMENTS", dwUserIndex, dwReserved, pKeystroke);
+            return ERROR_BAD_ARGUMENTS;
+        }
+        
+        SDL_LogWarn(SDL_LOG_CATEGORY_INPUT, "XInputGetKeystroke() is not implemented!");
+        
+        SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputGetKeystroke(%u, %u, %p) > ERROR_EMPTY", dwUserIndex, dwReserved, pKeystroke);
+        return ERROR_EMPTY;
     }
 
     DWORD WINAPI XInputWaitForGuideButton(DWORD dwUserIndex, DWORD dwFlags, XINPUT_LISTEN_STATE* pState) {
-        SDL_LogWarn(SDL_LOG_CATEGORY_INPUT, "XInputWaitForGuideButton(%u, %u, %p) > ERROR_CALL_NOT_IMPLEMENTED", dwUserIndex, dwFlags, pState);
+        SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputWaitForGuideButton(%u, %u, %p)", dwUserIndex, dwFlags, pState);
+        
+        if (dwUserIndex >= XUSER_MAX_COUNT || pListenState == nullptr) {
+            SDL_LogError(SDL_LOG_CATEGORY_INPUT, "XInputWaitForGuideButton(%u, %u, %p) > ERROR_BAD_ARGUMENTS", dwUserIndex, dwFlags, pState);
+            return ERROR_BAD_ARGUMENTS;
+        }
+        
+        SDL_LogWarn(SDL_LOG_CATEGORY_INPUT, "XInputWaitForGuideButton() is not implemented!");
+        
+        SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputWaitForGuideButton(%u, %u, %p) > ERROR_CALL_NOT_IMPLEMENTED", dwUserIndex, dwFlags, pState);
         return ERROR_CALL_NOT_IMPLEMENTED;
     }
 
     DWORD WINAPI XInputCancelGuideButtonWait(DWORD dwUserIndex) {
-        SDL_LogWarn(SDL_LOG_CATEGORY_INPUT, "XInputCancelGuideButtonWait(%u) > ERROR_CALL_NOT_IMPLEMENTED", dwUserIndex);
+        SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputCancelGuideButtonWait(%u)", dwUserIndex);
+        
+        if (dwUserIndex >= XUSER_MAX_COUNT) {
+            SDL_LogError(SDL_LOG_CATEGORY_INPUT, "XInputCancelGuideButtonWait(%u) > ERROR_BAD_ARGUMENTS", dwUserIndex);
+            return ERROR_BAD_ARGUMENTS;
+        }
+        
+        SDL_LogWarn(SDL_LOG_CATEGORY_INPUT, "XInputCancelGuideButtonWait() is not implemented!");
+        
+        SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputCancelGuideButtonWait(%u) > ERROR_CALL_NOT_IMPLEMENTED", dwUserIndex);
         return ERROR_CALL_NOT_IMPLEMENTED;
     }
 
     DWORD WINAPI XInputPowerOffController(DWORD dwUserIndex) {
-        SDL_LogWarn(SDL_LOG_CATEGORY_INPUT, "XInputPowerOffController(%u) > ERROR_CALL_NOT_IMPLEMENTED", dwUserIndex);
+        SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputPowerOffController(%u)", dwUserIndex);
+        
+        if (dwUserIndex >= XUSER_MAX_COUNT) {
+            SDL_LogError(SDL_LOG_CATEGORY_INPUT, "XInputPowerOffController(%u) > ERROR_BAD_ARGUMENTS", dwUserIndex);
+            return ERROR_BAD_ARGUMENTS;
+        }
+        
+        SDL_LogWarn(SDL_LOG_CATEGORY_INPUT, "XInputPowerOffController() is not implemented!");
+        
+        SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputPowerOffController(%u) > ERROR_CALL_NOT_IMPLEMENTED", dwUserIndex);
         return ERROR_CALL_NOT_IMPLEMENTED;
     }
 
     DWORD WINAPI XInputGetBaseBusInformation(DWORD dwUserIndex, XINPUT_BASE_BUS_INFORMATION* pInfo) {
-        SDL_LogWarn(SDL_LOG_CATEGORY_INPUT, "XInputGetBaseBusInformation(%u, %p) > ERROR_CALL_NOT_IMPLEMENTED", dwUserIndex, pInfo);
+        SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputGetBaseBusInformation(%u, %p)", dwUserIndex, pInfo);
+        
+        if (dwUserIndex >= XUSER_MAX_COUNT || pBaseBusInformation == nullptr) {
+            SDL_LogError(SDL_LOG_CATEGORY_INPUT, "XInputGetBaseBusInformation(%u, %p) > ERROR_BAD_ARGUMENTS", dwUserIndex, pInfo);
+            return ERROR_BAD_ARGUMENTS;
+        }
+        
+        SDL_LogWarn(SDL_LOG_CATEGORY_INPUT, "XInputGetBaseBusInformation() is not implemented!");
+        
+        SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputGetBaseBusInformation(%u, %p) > ERROR_CALL_NOT_IMPLEMENTED", dwUserIndex, pInfo);
         return ERROR_CALL_NOT_IMPLEMENTED;
     }
     
@@ -380,7 +423,6 @@ extern "C" {
         }
 
         SDL_UpdateGamepads();
-
         ZeroMemory(pSystemButtons, sizeof(XINPUT_SYSTEM_BUTTONS));
         
         if (SDL_GetGamepadButton(gamepad, SDL_GAMEPAD_BUTTON_GUIDE))
@@ -412,6 +454,7 @@ extern "C" {
             }
         }
         
+        SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputGetSystemButtons(%u, %u, _) > ERROR_SUCCESS", dwUserIndex, pSystemButtons);
         return ERROR_SUCCESS;
     }
 
@@ -429,22 +472,39 @@ extern "C" {
 
     DWORD WINAPI XInputGetAudioDeviceIds(DWORD dwUserIndex, LPWSTR pRenderDeviceId, UINT* pRenderCount, LPWSTR pCaptureDeviceId, UINT* pCaptureCount) {
         SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputGetAudioDeviceIds(%u, %p, %p ,%p, %p)", dwUserIndex, pRenderDeviceId, pRenderCount, pCaptureDeviceId, pCaptureCount);
+        
+        if(dwUserIndex >= XUSER_MAX_COUNT ||
+           (pRenderCount == nullptr && pCaptureCount == nullptr) || 
+           (pRenderDeviceId != nullptr && pRenderCount == nullptr) ||
+           (pCaptureDeviceId != nullptr && pCaptureCount == nullptr))
+        {
+            SDL_LogError(SDL_LOG_CATEGORY_INPUT, "XInputGetAudioDeviceIds(%u, %p, %p ,%p, %p) > ERROR_BAD_ARGUMENTS", dwUserIndex, pRenderDeviceId, pRenderCount, pCaptureDeviceId, pCaptureCount);
+            return ERROR_BAD_ARGUMENTS;
+        }
 
         SDL_LogWarn(SDL_LOG_CATEGORY_INPUT, "XInputGetAudioDeviceIds() is deprecated!");
         // Windows 10 or later: Deprecated (unofficial), suffers from major limitations and no longer functions reliably on recent versions of Windows
 
-        SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputGetAudioDeviceIds(%u, %p, %p ,%p, %p) > ERROR_CALL_NOT_IMPLEMENTED", dwUserIndex, pRenderDeviceId, pRenderCount, pCaptureDeviceId, pCaptureCount);
-        return ERROR_CALL_NOT_IMPLEMENTED;
+        SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputGetAudioDeviceIds(%u, %p, %p ,%p, %p) > ERROR_NOT_SUPPORTED", dwUserIndex, pRenderDeviceId, pRenderCount, pCaptureDeviceId, pCaptureCount);
+        return ERROR_NOT_SUPPORTED;
     }
 
     DWORD WINAPI XInputGetDSoundAudioDeviceGuids(DWORD dwUserIndex, GUID* pDSoundRenderGuid, GUID* pDSoundCaptureGuid) {
         SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputGetDSoundAudioDeviceGuids(%u, %p, %p)", dwUserIndex, pDSoundRenderGuid, pDSoundCaptureGuid);
 
+        if(dwUserIndex >= XUSER_MAX_COUNT ||
+           pDSoundRenderGuid == nullptr ||
+           pDSoundCaptureGuid == nullptr) 
+        {
+            SDL_LogError(SDL_LOG_CATEGORY_INPUT, "XInputGetDSoundAudioDeviceGuids(%u, %p, %p) > ERROR_BAD_ARGUMENTS", dwUserIndex, pDSoundRenderGuid, pDSoundCaptureGuid);
+            return ERROR_BAD_ARGUMENTS;  
+        }
+
         SDL_LogWarn(SDL_LOG_CATEGORY_INPUT, "XInputGetDSoundAudioDeviceGuids() is deprecated!");
         // Windows 8 or later: Deprecated, end of support by the operating system
 
-        SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputGetDSoundAudioDeviceGuids(%u, %p, %p) > ERROR_CALL_NOT_IMPLEMENTED", dwUserIndex, pDSoundRenderGuid, pDSoundCaptureGuid);
-        return ERROR_CALL_NOT_IMPLEMENTED;
+        SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputGetDSoundAudioDeviceGuids(%u, %p, %p) > ERROR_NOT_SUPPORTED", dwUserIndex, pDSoundRenderGuid, pDSoundCaptureGuid);
+        return ERROR_NOT_SUPPORTED;
     }
 
 #ifdef XINPUT_EXPORTS

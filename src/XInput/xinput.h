@@ -150,8 +150,8 @@ typedef struct _XINPUT_CAPABILITIES_EX
     WORD                  VendorId;
     WORD                  ProductId;
     WORD                  ProductVersion;
-    WORD                  unk1; //unknown
-    DWORD                 unk2; //unknown
+    WORD                  unk1; // unknown
+    DWORD                 unk2; // unknown
 } XINPUT_CAPABILITIES_EX, *PXINPUT_CAPABILITIES_EX;
 
 typedef struct _XINPUT_BATTERY_INFORMATION
@@ -171,40 +171,33 @@ typedef struct _XINPUT_KEYSTROKE
 
 typedef struct _XINPUT_LISTEN_STATE
 {
-    DWORD   Status;
-    DWORD   unk1; //unknown
-    WORD    unk2; //unknown
-    BYTE    unk3; //unknown
-    BYTE    unk4; //unknown
-    WORD    unk5; //unknown
-    WORD    unk6; //unknown
-    WORD    unk7; //unknown
-    WORD    unk8; //unknown
+    DWORD           Status;
+    XINPUT_STATE    State;
 } XINPUT_LISTEN_STATE, *PXINPUT_LISTEN_STATE;
 
 typedef struct _XINPUT_BASE_BUS_INFORMATION
 {
-    WORD    VendorId; //unknown
-    WORD    ProductId; //unknown
-    WORD    InputId; //unknown
-    WORD    Field_6; //unknown
-    DWORD   Field_8; //unknown
-    BYTE    Field_C; //unknown
-    BYTE    Field_D; //unknown
-    BYTE    Field_E; //unknown
-    BYTE    Field_F; //unknown
+    WORD    VendorId;       
+    WORD    ProductId;      
+    WORD    ProductVersion;
+    WORD    Field_6;        // unknown
+    DWORD   Field_8;        // unknown
+    BYTE    Field_C;        // unknown
+    BYTE    Field_D;        // unknown
+    BYTE    Field_E;        // unknown
+    BYTE    Field_F;        // unknown
 } XINPUT_BASE_BUS_INFORMATION, *PXINPUT_BASE_BUS_INFORMATION;
 
 typedef struct _XINPUT_SYSTEM_BUTTONS
 {
     DWORD StandardSystemButtons;  // XINPUT_GAMEPAD_GUIDE
     DWORD ExtraSystemButtons;     // XINPUT_GAMEPAD_EXTRAS_SHARE
-    DWORD MoreSystemButtons1;     //unknown
-    DWORD MoreSystemButtons2;     //unknown
-    DWORD MoreSystemButtons3;     //unknown
-    DWORD MoreSystemButtons4;     //unknown
-    DWORD MoreSystemButtons5;     //unknown
-    DWORD MoreSystemButtons6;     //unknown
+    DWORD MoreSystemButtons1;     // unknown
+    DWORD MoreSystemButtons2;     // unknown
+    DWORD MoreSystemButtons3;     // unknown
+    DWORD MoreSystemButtons4;     // unknown
+    DWORD MoreSystemButtons5;     // unknown
+    DWORD MoreSystemButtons6;     // unknown
 } XINPUT_SYSTEM_BUTTONS, *PXINPUT_SYSTEM_BUTTONS;
 
 typedef DWORD(WINAPI* XInputGetState_t)(DWORD dwUserIndex, XINPUT_STATE* pState);

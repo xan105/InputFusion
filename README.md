@@ -269,10 +269,14 @@ Caveats
 
 - While waiting for SDL to initialize, the first call to any of InputFusion's exported functions is stalled and may take longer than usual.
 
+- Since Windows 10 the game controller input is automatically enabled/disabled by the system based on the application window focus. If you would like to receive gamepad updates while the application is in the background, you should set the following environment variable: `SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS=1`.
+
+- SDL is statically linked to avoid conflicts like sharing the SDL event queue. The [SDL3_DYNAMIC_API](https://wiki.libsdl.org/SDL3/README-dynapi) environment variable can be used to load a newer or alternative SDL version at runtime.
+
 - Games that support more than one input API usually, but not always, do a lot of Win32 APIs sniffing behind the scenes to determine which input API to use.
   Therefore even tho an input API is translated to SDL, your gamepad may still not work due to how a game engine is programmed and how it decides to handle input.
   The focus of this project is **for now** on API translation and not on compatibility for _poorly engineered_ games. 
-  
+
 - What happens when InputFusion replaces an API that SDL also relies on to communicate with your gamepad? This creates a problem potentially causing an infinite loop, stack overflow, or other unexpected behavior.
   InputFusion avoids this problem by forcibly disabling the use of any APIs within SDL that would cause such conflict.
 

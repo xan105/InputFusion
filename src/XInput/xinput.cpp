@@ -348,7 +348,7 @@ extern "C" {
     DWORD WINAPI XInputWaitForGuideButton(DWORD dwUserIndex, DWORD dwFlags, XINPUT_LISTEN_STATE* pState) {
         SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputWaitForGuideButton(%u, %u, %p)", dwUserIndex, dwFlags, pState);
         
-        if (dwUserIndex >= XUSER_MAX_COUNT || pListenState == nullptr) {
+        if (dwUserIndex >= XUSER_MAX_COUNT || pState == nullptr) {
             SDL_LogError(SDL_LOG_CATEGORY_INPUT, "XInputWaitForGuideButton(%u, %u, %p) > ERROR_BAD_ARGUMENTS", dwUserIndex, dwFlags, pState);
             return ERROR_BAD_ARGUMENTS;
         }
@@ -390,7 +390,7 @@ extern "C" {
     DWORD WINAPI XInputGetBaseBusInformation(DWORD dwUserIndex, XINPUT_BASE_BUS_INFORMATION* pInfo) {
         SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputGetBaseBusInformation(%u, %p)", dwUserIndex, pInfo);
         
-        if (dwUserIndex >= XUSER_MAX_COUNT || pBaseBusInformation == nullptr) {
+        if (dwUserIndex >= XUSER_MAX_COUNT || pInfo == nullptr) {
             SDL_LogError(SDL_LOG_CATEGORY_INPUT, "XInputGetBaseBusInformation(%u, %p) > ERROR_BAD_ARGUMENTS", dwUserIndex, pInfo);
             return ERROR_BAD_ARGUMENTS;
         }
@@ -415,7 +415,7 @@ extern "C" {
         if (gamepad == nullptr) {
             if (Flags().xinput_always_connected) {
               ZeroMemory(pSystemButtons, sizeof(XINPUT_SYSTEM_BUTTONS));
-              SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputGetSystemButtons(%u, %u, _) > ERROR_SUCCESS (stub)", dwUserIndex, pSystemButtons);
+              SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputGetSystemButtons(%u, %p, _) > ERROR_SUCCESS (stub)", dwUserIndex, pSystemButtons);
               return ERROR_SUCCESS;
             }
             SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputGetSystemButtons(%u, %p, _) > ERROR_DEVICE_NOT_CONNECTED", dwUserIndex, pSystemButtons);
@@ -454,7 +454,7 @@ extern "C" {
             }
         }
         
-        SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputGetSystemButtons(%u, %u, _) > ERROR_SUCCESS", dwUserIndex, pSystemButtons);
+        SDL_LogInfo(SDL_LOG_CATEGORY_INPUT, "XInputGetSystemButtons(%u, %p, _) > ERROR_SUCCESS", dwUserIndex, pSystemButtons);
         return ERROR_SUCCESS;
     }
 

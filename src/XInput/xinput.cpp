@@ -201,12 +201,15 @@ extern "C" {
         SDL_UpdateGamepads();
         ZeroMemory(pCapabilities, sizeof(XINPUT_CAPABILITIES_EX));
 
+        WORD VID = SDL_GetGamepadVendor(gamepad);
+        WORD PID = SDL_GetGamepadProduct(gamepad);
+        
         if (Flags().xinput_realID) {
-            pCapabilities->VendorId = SDL_GetGamepadVendor(gamepad);
+            pCapabilities->VendorId = VID;
             if (pCapabilities->VendorId == 0) {
                 pCapabilities->VendorId = 0x045E;
             }
-            pCapabilities->ProductId = SDL_GetGamepadProduct(gamepad);
+            pCapabilities->ProductId = PID;
             if (pCapabilities->ProductId == 0) {
                 pCapabilities->ProductId = 0x028E;
             }
@@ -234,6 +237,9 @@ extern "C" {
 
         SDL_JoystickConnectionState connectionState = SDL_GetGamepadConnectionState(gamepad);
         if (connectionState == SDL_JOYSTICK_CONNECTION_WIRELESS) {
+            pCapabilities->Capabilities.Flags |= XINPUT_CAPS_WIRELESS;
+        } else if (connectionState == SDL_JOYSTICK_CONNECTION_WIRED && VID == 0x054C && PID == 0x0BA0) { 
+            // Sony DUALSHOCK 4 USB Wireless Adaptor
             pCapabilities->Capabilities.Flags |= XINPUT_CAPS_WIRELESS;
         }
 

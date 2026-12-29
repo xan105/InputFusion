@@ -74,8 +74,6 @@ SDL_IOStream* InputFusion_Debug() {
         std::wstring file = util::GetModuleDirectory() + L"InputFusion.log";
         logFile = SDL_IOFromFile(util::WStringToUtf8(file).c_str(), "w");
         SDL_SetLogOutputFunction(InputFusion_SDL_Logger, logFile);
-    #else
-        SDL_SetLogPriorities(SDL_LOG_PRIORITY_INVALID);
     #endif
     return logFile;
 }
